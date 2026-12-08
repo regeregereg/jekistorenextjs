@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ImageWithFallback } from '@/app/components/ui/ImageWithFallback';
+import { useLightbox } from '@/app/components/lightbox/LightboxProvider';
 import { spotlightTestimonials, founderStory } from '@/lib/data/testimonials';
 import { siteConfig } from '@/lib/config/site';
 import type { TextSegment } from '@/types';
@@ -20,6 +20,7 @@ function renderSegments(segments: TextSegment[]) {
 export function TestimonialSpotlight() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const { open } = useLightbox();
   const rafRef = useRef<number | null>(null);
 
   function handleScroll() {
@@ -66,46 +67,49 @@ export function TestimonialSpotlight() {
                 aria-roledescription="slide"
                 aria-label={`Testimoni ${i + 1} dari ${spotlightTestimonials.length}`}
               >
-                <span className="spotlight-tag">{t.customerName}</span>
-                <div className="spotlight-photo-wrap">
-                  <ImageWithFallback
-                    src={t.image}
-                    alt={`Testimoni dari ${t.customerName}`}
-                    fill
-                    sizes="(min-width: 761px) 480px, 90vw"
-                    fallbackLabel="Foto testimoni belum diunggah"
-                    fallbackClassName="spotlight-photo-fallback"
-                    className="spotlight-photo"
-                    priority={i === 0}
-                  />
-                  {/* Caption sekarang jadi overlay langsung di atas foto (gradient
-                      scrim), bukan kotak warna terpisah di bawahnya - supaya area
-                      foto terasa menyatu dan lebih luas. */}
-                  <div className="spotlight-caption">
-                    <div className="spotlight-date">{t.dateYear}</div>
-                    <p className="spotlight-message">{t.message}</p>
+                <div className="spotlight-text">
+                  <p className="spotlight-message">&ldquo;{t.message}&rdquo;</p>
+                  <div className="spotlight-who">
+                    <b>{t.customerName}</b>
+                    <span>{t.dateYear}</span>
                   </div>
                 </div>
+                <button
+                  type="button"
+                  className="spotlight-shot"
+                  onClick={() => open(t.image, `Chat dari ${t.customerName}`)}
+                  aria-label={`Lihat chat utuh dari ${t.customerName}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={t.image}
+                    alt=""
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    style={{ objectPosition: `50% ${t.focus}%` }}
+                  />
+                  <span className="spotlight-zoom">Lihat chat utuh</span>
+                </button>
               </article>
             ))}
           </div>
         </div>
 
-        {spotlightTestimonials.length > 1 ? (
-          <div className="spotlight-dots" role="tablist" aria-label="Pilih testimoni">
-            {spotlightTestimonials.map((t, i) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={active === i}
-                aria-label={`Lihat testimoni ${t.customerName}`}
-                className={`spotlight-dot${active === i ? ' active' : ''}`}
-                onClick={() => goTo(i)}
-              />
-            ))}
-          </div>
-        ) : null}
+        <div className="spotlight-nav">
+          <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Testimoni sebelumnya">
+            &larr;
+          </button>
+          <span aria-live="polite">
+            {active + 1} / {spotlightTestimonials.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => goTo(active + 1)}
+            disabled={active === spotlightTestimonials.length - 1}
+            aria-label="Testimoni berikutnya"
+          >
+            &rarr;
+          </button>
+        </div>
       </div>
 
       <div className="container spotlight-story">

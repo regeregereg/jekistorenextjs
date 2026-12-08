@@ -5,7 +5,7 @@ import { Reveal } from '@/app/components/ui/Reveal';
 import { GradientButton } from '@/app/components/ui/GradientButton';
 import { ImageWithFallback } from '@/app/components/ui/ImageWithFallback';
 import { useLightbox } from '@/app/components/lightbox/LightboxProvider';
-import { testimonialPhotos, testimonialVideos, hiddenTestimonialCount } from '@/lib/data/testimonials';
+import { testimonialPhotos, testimonialVideos, chatHighlights } from '@/lib/data/testimonials';
 import { genericWhatsAppUrl } from '@/lib/whatsapp';
 import { trackEvent } from '@/lib/analytics';
 
@@ -29,7 +29,9 @@ function TestimonialPhotoCard({ src, alt }: { src: string; alt: string }) {
 
 export function Testimonials() {
   const [showAll, setShowAll] = useState(false);
-  const visiblePhotos = showAll ? testimonialPhotos : testimonialPhotos.filter((p) => !p.extra);
+  const [topic, setTopic] = useState('Semua');
+  const { open } = useLightbox();
+  const highlights = chatHighlights.filter((t) => topic === 'Semua' || t.topic === topic);
 
   return (
     <section className="section boxed">
@@ -42,13 +44,44 @@ export function Testimonials() {
         </h2>
         <p className="lede">Bukan kata-kata kami. Ini foto dan video langsung dari pelanggan Jeki Store.</p>
 
-        <div className="testi-photo-grid">
-          {visiblePhotos.map((photo) => (
-            <TestimonialPhotoCard key={photo.id} src={photo.src} alt={photo.alt} />
+        <div className="chat-chips" role="group" aria-label="Saring testimoni">
+          {['Semua', 'Aktivasi', 'Dibantu admin', 'Masih lancar'].map((label) => (
+            <button key={label} type="button" className="chat-chip" aria-pressed={topic === label} onClick={() => setTopic(label)}>
+              {label}
+            </button>
           ))}
         </div>
 
-        {!showAll ? (
+        <div className="chat-rail">
+          {highlights.map((t) => (
+            <button
+              key={t.n}
+              type="button"
+              className="chat-card"
+              onClick={() => open(t.src, `Chat pembeli: ${t.quote}`)}
+            >
+              <span className="chat-quote">&ldquo;{t.quote}&rdquo;</span>
+              <span className="chat-shot">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={t.src} alt="" loading="lazy" style={{ objectPosition: `50% ${t.focus}%` }} />
+              </span>
+              <span className="chat-meta">
+                <span>
+                  <b>{t.initial}.</b> &middot; {t.topic}
+                </span>
+                <span>{t.date}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {showAll ? (
+          <div className="testi-photo-grid">
+            {testimonialPhotos.map((photo) => (
+              <TestimonialPhotoCard key={photo.id} src={photo.src} alt={photo.alt} />
+            ))}
+          </div>
+        ) : (
           <div className="testi-show-more-row">
             <GradientButton
               href="#"
@@ -58,10 +91,10 @@ export function Testimonials() {
                 setShowAll(true);
               }}
             >
-              Lihat {hiddenTestimonialCount} Testimoni Lainnya
+              Lihat Semua {testimonialPhotos.length} Bukti
             </GradientButton>
           </div>
-        ) : null}
+        )}
 
         <div className="testi-video-grid">
           {testimonialVideos.map((video) => (

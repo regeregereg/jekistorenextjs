@@ -64,49 +64,56 @@ export const spotlightTestimonials: SpotlightTestimonial[] = [
     image: '/testigaleri/spotlight-1.jpg',
     customerName: 'Ralfi',
     dateYear: 'Maret 2026',
-    message: 'Dulu rungkat ngikutin sinyal influeceer, dan sekarang bisa mandiri pakai system.',
+    message: 'gw selama ini rungkad ngikutin sinyal infulencer… semenjak analisa sendiri bisa ke kontrol',
+    focus: 15,
   },
   {
     id: 'spotlight-2',
     image: '/testigaleri/spotlight-2.jpg',
     customerName: 'Akbar',
     dateYear: 'Agustus 2026',
-    message: 'Sudah di test semua, hasilnya memuaskan. Gausah ragu kalau langganan di sini.',
+    message: 'gausah ragu dah intinya kalo beli disini😂😂',
+    focus: 61,
   },
   {
     id: 'spotlight-3',
     image: '/testigaleri/spotlight-3.jpg',
     customerName: 'Mauro',
-    dateYear: ' November 2025',
-    message: 'Dari tahun lalu langganan lancar jaya sampai sekarang min. Terimakasih.',
+    dateYear: 'Desember 2025',
+    message: 'Aman bang..nanti saya info kalo ada kendala bang...',
+    focus: 100,
   },
   {
     id: 'spotlight-4',
     image: '/testigaleri/spotlight-4.jpg',
     customerName: 'Aziz',
     dateYear: 'Juli 2026',
-    message: 'Akhirnya setelah sekian lama, saya bisa pakai indikator impian saya min, Terimakasih.',
+    message: 'iyaa kak sudah bisa😭🙏 indikator yang sama impikan',
+    focus: 97,
   },
   {
     id: 'spotlight-5',
     image: '/testigaleri/spotlight-5.jpg',
     customerName: 'Reza Abdi',
     dateYear: 'Juni 2026',
-    message: 'Sudah bisa replay timeframe kecil min, Terimakasih  atas amanahnya yaa!.',
+    message: 'siapp kakk makasihh kakk atass amanahnya 🙏😘',
+    focus: 100,
   },
   {
     id: 'spotlight-6',
     image: '/testigaleri/spotlight-6.jpg',
     customerName: 'Jerry G',
     dateYear: 'Agustus 2026',
-    message: 'Pelayanannya mantap, kalau mau tanyapun di jawabnya gercep responnya.',
+    message: 'makasi loh min info dan respon gercep nya',
+    focus: 100,
   },
   {
     id: 'spotlight-7',
     image: '/testigaleri/spotlight-7.jpg',
     customerName: 'Fatih',
     dateYear: 'Agustus 2026',
-    message: 'Karena productnya bagus dan amanah, izin saya promosikan ke komunitas saya ya min.',
+    message: 'ijin ngrekomen yg lain di komunitas saya ya kak, siapa tau pada tertarik krna pada nyari😁',
+    focus: 87,
   },
 ];
 
@@ -164,3 +171,16 @@ export const founderStory: StoryBlock[] = [
     ],
   },
 ];
+
+/**
+ * Kartu testimoni pilihan. `quote` disalin persis dari chat pembeli (jangan dirapikan).
+ * `focus` = posisi vertikal potongan screenshot yang menampilkan kalimat tersebut.
+ */
+export const chatHighlights = [
+  { n: 49, topic: 'Aktivasi', quote: 'Oke aman min bisa masuk, makasih yoo', initial: 'G', date: 'April 2026', focus: 88 },
+  { n: 39, topic: 'Aktivasi', quote: 'terimakasih yah kak terpercaya\u{1F496}\u{1F496}', initial: 'U', date: 'April 2026', focus: 78 },
+  { n: 42, topic: 'Dibantu admin', quote: 'makasih udah di bantu orang ya kudet ini\u{1F923}', initial: 'G', date: 'April 2026', focus: 18 },
+  { n: 13, topic: 'Dibantu admin', quote: 'udah kakk, maksii yaaa', initial: 'S', date: 'Maret 2026', focus: 100 },
+  { n: 37, topic: 'Masih lancar', quote: 'Berjalan dengan lancar kak\u{1F628}', initial: 'D', date: 'April 2026', focus: 38 },
+  { n: 34, topic: 'Masih lancar', quote: 'aman bang', initial: 'H', date: 'April 2026', focus: 95 },
+].map((t) => ({ ...t, src: `/testigaleri/testimonijekistore-com-${t.n}.webp` }));

@@ -107,6 +107,8 @@ export interface SpotlightTestimonial {
   customerName: string;
   dateYear: string;
   message: string;
+  /** posisi vertikal (%) potongan screenshot */
+  focus: number;
 }
 
 /** Satu segmen teks; `bold` untuk kata/frasa yang ditebalkan di tengah kalimat. */
