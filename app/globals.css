@@ -2426,3 +2426,15 @@ footer {
   background-clip: text;
   color: transparent;
 }
+
+/* Judul section besar merah, sama dengan "Kata mereka" */
+h2.headline-merah.text-impact {
+  font-size: clamp(2.5rem, 11vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-wrap: balance;
+  background: var(--accent-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -15,7 +15,7 @@ export function Methods() {
         <Reveal as="div" className="eyebrow">
           Pilihan Method
         </Reveal>
-        <Reveal as="h2">
+        <Reveal as="h2" className="headline-merah text-impact">
           Method yang
           <br />
           tersedia saat ini.

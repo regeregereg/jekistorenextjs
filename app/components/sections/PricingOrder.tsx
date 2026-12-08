@@ -59,7 +59,7 @@ export function PricingOrder() {
         <Reveal as="div" className="eyebrow">
           Harga
         </Reveal>
-        <Reveal as="h2">
+        <Reveal as="h2" className="headline-merah text-impact">
           Aktifkan Akses
           <br />
           Kamu Sekarang

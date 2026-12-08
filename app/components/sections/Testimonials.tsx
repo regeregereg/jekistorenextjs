@@ -37,7 +37,7 @@ export function Testimonials() {
     <section className="section boxed">
       <Reveal className="boxed-panel">
         <div className="eyebrow">Bukti Nyata</div>
-        <h2>
+        <h2 className="headline-merah text-impact">
           Testimoni Asli
           <br />
           dari Pelanggan

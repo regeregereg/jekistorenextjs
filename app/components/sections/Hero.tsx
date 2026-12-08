@@ -17,15 +17,9 @@ export function Hero() {
           />
         </div>
 
-        <div className="hero-eyebrow">{siteConfig.hero.tags.join(' . ')}</div>
+        <div className="hero-eyebrow">Jeki TV Premium 195k</div>
 
-        <h1 className="text-impact">
-          Chart Yang Bukan
-          <br />
-          Sekadar Cukup,
-          <br />
-          Premium.
-        </h1>
+        <h1 className="text-impact">Sejak Maret 2025</h1>
 
         {/* Teks & penebalan kata sengaja ditulis langsung di sini (bukan
             data-driven) karena formatnya spesifik per-kalimat dan jarang

@@ -10,7 +10,7 @@ export function ClosingCTA() {
         <Reveal as="div" className="eyebrow" style={{ justifyContent: 'center', display: 'flex' }}>
           Mulai hari ini
         </Reveal>
-        <Reveal as="h2">
+        <Reveal as="h2" className="headline-merah text-impact">
           Trading dengan data lengkap,
           <br />
           bukan setengah-setengah.

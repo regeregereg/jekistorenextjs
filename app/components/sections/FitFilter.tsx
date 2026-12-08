@@ -24,7 +24,7 @@ export function FitFilter() {
     <section className="section boxed">
       <Reveal className="boxed-panel">
         <div className="eyebrow">Kejujuran di Depan</div>
-        <h2>
+        <h2 className="headline-merah text-impact">
           Jeki Store bukan
           <br />
           untuk semua orang.

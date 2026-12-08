@@ -2,13 +2,9 @@
 
 import { useRef, useState } from 'react';
 import { useLightbox } from '@/app/components/lightbox/LightboxProvider';
-import { spotlightTestimonials, founderStory } from '@/lib/data/testimonials';
+import { spotlightTestimonials } from '@/lib/data/testimonials';
 import { siteConfig } from '@/lib/config/site';
 import type { TextSegment } from '@/types';
-
-function renderSegments(segments: TextSegment[]) {
-  return segments.map((seg, i) => (seg.bold ? <b key={i}>{seg.text}</b> : <span key={i}>{seg.text}</span>));
-}
 
 /**
  * Slider testimoni "spotlight": satu kartu besar tampil penuh, digeser
@@ -108,20 +104,6 @@ export function TestimonialSpotlight() {
             &rarr;
           </button>
         </div>
-      </div>
-
-      <div className="container spotlight-story">
-        {founderStory.map((block, bIndex) =>
-          block.type === 'list' ? (
-            <ul className="spotlight-story-list" key={bIndex}>
-              {block.items.map((item, iIndex) => (
-                <li key={iIndex}>{renderSegments(item)}</li>
-              ))}
-            </ul>
-          ) : (
-            <p key={bIndex}>{renderSegments(block.segments)}</p>
-          ),
-        )}
       </div>
 
       <div className="spotlight-watermark text-impact" aria-hidden="true">

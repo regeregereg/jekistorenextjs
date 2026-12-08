@@ -14,7 +14,7 @@ export function FAQ() {
         <Reveal as="div" className="eyebrow" style={{ justifyContent: 'center', display: 'flex' }}>
           FAQ
         </Reveal>
-        <Reveal as="h2" style={{ textAlign: 'center' }}>
+        <Reveal as="h2" className="headline-merah text-impact" style={{ textAlign: 'center' }}>
           Pertanyaan yang
           <br />
           sering ditanyakan

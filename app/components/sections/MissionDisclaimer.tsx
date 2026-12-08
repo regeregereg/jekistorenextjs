@@ -13,7 +13,7 @@ export function MissionDisclaimer() {
         <Reveal as="div" className="eyebrow">
           Misi Kami
         </Reveal>
-        <Reveal as="h2">
+        <Reveal as="h2" className="headline-merah text-impact">
           Membantu pemula
           <br />
           yang sedang belajar.

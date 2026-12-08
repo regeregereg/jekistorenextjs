@@ -11,7 +11,7 @@ export function Membership() {
         <Reveal as="div" className="eyebrow">
           Langganan
         </Reveal>
-        <Reveal as="h2">
+        <Reveal as="h2" className="headline-merah text-impact">
           Apa yang akan
           <br />
           kamu dapatkan?
