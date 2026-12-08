@@ -2402,3 +2402,27 @@ footer {
 @media (min-width: 761px) {
   .spotlight .spotlight-heading.text-impact { max-width: 20ch; }
 }
+
+/* Aksen merah (dari Figma). Hapus blok ini untuk kembali ke monokrom. */
+:root {
+  --accent-grad: linear-gradient(135deg, #4f0101 0%, #670001 24%, #f50005 71%, #820500 100%);
+  /* arah sama dengan tombol; ujung gelap sedikit diangkat supaya teks terbaca */
+  --accent-text: linear-gradient(135deg, #8a0708 0%, #a80709 24%, #ff1a20 71%, #c20f08 100%);
+}
+.hero-cta-pill,
+#wa-btn,
+.nav-mobile-wa,
+.nav-mobile-wa:hover,
+.chat-chip[aria-pressed='true'],
+.spotlight-zoom {
+  background: radial-gradient(120% 140% at 100% 100%, rgba(255, 255, 255, 0.28), transparent 45%), var(--accent-grad);
+  color: #fff !important;
+  border: 1px solid rgba(255, 210, 210, 0.45);
+  box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.25);
+}
+.spotlight .spotlight-heading.text-impact {
+  background: var(--accent-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
