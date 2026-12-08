@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { Check } from 'lucide-react';
 import { Reveal } from '@/app/components/ui/Reveal';
 import { WhatsAppIcon } from '@/app/components/ui/Icons';
-import { siteConfig } from '@/lib/config/site';
+import { siteConfig, twoDeviceAddOn } from '@/lib/config/site';
 import { formatRupiah } from '@/lib/format';
 import { methodOptions } from '@/lib/data/methods';
 import { buildOrderMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -24,6 +24,9 @@ const priceInclusions = [
 export function PricingOrder() {
   const { selectedMethodId, selectMethod } = useOrderForm();
   const [name, setName] = useState('');
+  const [wantsTwoDevices, setWantsTwoDevices] = useState(false);
+  // Add-on hanya berlaku untuk Method 2 (HP/Tablet)
+  const twoDevices = wantsTwoDevices && selectedMethodId === 2;
   const [error, setError] = useState<string | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const selectedMethod = methodOptions.find((method) => method.id === selectedMethodId);
@@ -44,7 +47,7 @@ export function PricingOrder() {
 
     setError(null);
     trackEvent('order_whatsapp_submit', { methodId: selectedMethodId });
-    const message = buildOrderMessage({ name: trimmedName, methodId: selectedMethodId });
+    const message = buildOrderMessage({ name: trimmedName, methodId: selectedMethodId, twoDevices });
     window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
   }
 
@@ -145,6 +148,26 @@ export function PricingOrder() {
                   </ul>
                 </div>
               ) : null}
+            </div>
+
+            <label className="addon-row">
+              <input
+                type="checkbox"
+                checked={twoDevices}
+                onChange={(e) => {
+                  setWantsTwoDevices(e.target.checked);
+                  if (e.target.checked) selectMethod(2, { scroll: false });
+                }}
+              />
+              <span className="addon-text">
+                <b>Pakai di 2 device</b>
+                <span>Contoh: iPhone + Android, lewat browser</span>
+              </span>
+              <span className="addon-price">+{formatRupiah(twoDeviceAddOn)}</span>
+            </label>
+            <div className="addon-total" aria-live="polite">
+              <span>Total per {siteConfig.price.period}</span>
+              <b>{formatRupiah(siteConfig.price.amount + (twoDevices ? twoDeviceAddOn : 0))}</b>
             </div>
 
             {error ? (

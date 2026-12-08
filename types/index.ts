@@ -125,4 +125,6 @@ export type StoryBlock =
 export interface OrderRequest {
   name: string;
   methodId: number;
+  /** add-on pakai di 2 HP/tablet */
+  twoDevices?: boolean;
 }

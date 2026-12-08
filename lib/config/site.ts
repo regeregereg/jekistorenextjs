@@ -57,5 +57,8 @@ export const siteConfig: SiteConfig = {
   },
 };
 
+/** Tambahan biaya supaya akun bisa dipakai di 2 HP/tablet (mis. iPhone + Android). */
+export const twoDeviceAddOn = 23000;
+
 /** Link wa.me yang sudah diformat dari nomor di atas. */
 export const whatsappBaseUrl = `https://wa.me/${siteConfig.whatsappNumber}`;

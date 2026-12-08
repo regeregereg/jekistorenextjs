@@ -36,6 +36,11 @@ export const faqItems: FaqItem[] = [
       'Ada 2 method, keduanya lewat browser. Method 1 untuk PC/laptop/Mac. Method 2 untuk HP/tablet, Android maupun iPhone. Akun private, dan bukan yang setiap hari harus minta session.',
   },
   {
+    question: 'Bisa dipakai di 2 device?',
+    answer:
+      'Bisa untuk Method 2 (HP/tablet), misalnya iPhone dan Android, dengan tambahan Rp23.000. Tetap lewat browser, bukan aplikasi.',
+  },
+  {
     question: 'Apakah saya perlu menyiapkan Gmail baru?',
     answer: 'Tidak perlu. Akun dibuatkan oleh admin, kamu tinggal menunggu dan login setelah akun siap.',
   },

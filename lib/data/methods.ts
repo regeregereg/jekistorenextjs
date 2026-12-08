@@ -45,6 +45,7 @@ export const methodOptions: MethodOption[] = [
     fitDescription: 'kamu analisa & trading utamanya di HP atau tablet (Android maupun iPhone/iPad).',
     pros: [
       'Login via browser',
+      'Bisa 2 device (mis. iPhone + Android), tambah Rp23.000',
       'Akun private. Satu pembeli, satu akun',
       'Tidak perlu siapkan Gmail baru, admin yang bantu buatkan',
       'Bukan yang setiap hari harus minta session!',

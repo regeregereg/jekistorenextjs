@@ -20,7 +20,7 @@ Berangkat dari pengalaman pendiri sebagai pembeli produk digital di tempat lain:
 ## Cara kerja
 Tersedia dua method, keduanya hanya via browser:
 - Method 1: PC / Laptop / Mac.
-- Method 2: HP / Tablet (Android maupun iPhone).
+- Method 2: HP / Tablet (Android maupun iPhone). Bisa dipakai di 2 device dengan tambahan Rp23.000.
 Akun private, satu pembeli satu akun, bukan yang setiap hari harus minta session. Akun dibuatkan oleh admin sehingga tidak perlu menyiapkan Gmail baru. Pembayaran via QRIS. Pembuatan akun sekitar 6-8 jam (bisa lebih cepat jika tidak ada antrian atau ada stok ready). Ada garansi penggantian gratis selama masa langganan. Admin merespons di jam aktif 19.00-23.57 WIB.
 
 ## Fakta singkat

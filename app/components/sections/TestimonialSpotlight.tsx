@@ -42,7 +42,7 @@ export function TestimonialSpotlight() {
   return (
     <section className="spotlight" aria-label="Testimoni pelanggan">
       <div className="container spotlight-head">
-        <h2 className="spotlight-heading">Kata mereka yang merasa terbantu dengan jasa/service yang kita sediakan.</h2>
+        <h2 className="spotlight-heading text-impact">Kata mereka yang merasa terbantu</h2>
       </div>
 
       <div className="container">
@@ -67,13 +67,7 @@ export function TestimonialSpotlight() {
                 aria-roledescription="slide"
                 aria-label={`Testimoni ${i + 1} dari ${spotlightTestimonials.length}`}
               >
-                <div className="spotlight-text">
-                  <p className="spotlight-message">&ldquo;{t.message}&rdquo;</p>
-                  <div className="spotlight-who">
-                    <b>{t.customerName}</b>
-                    <span>{t.dateYear}</span>
-                  </div>
-                </div>
+                <p className="spotlight-message">&ldquo;{t.message}&rdquo;</p>
                 <button
                   type="button"
                   className="spotlight-shot"
@@ -89,6 +83,10 @@ export function TestimonialSpotlight() {
                   />
                   <span className="spotlight-zoom">Lihat chat utuh</span>
                 </button>
+                <div className="spotlight-who">
+                  <b>{t.customerName}</b>
+                  <span>{t.dateYear}</span>
+                </div>
               </article>
             ))}
           </div>

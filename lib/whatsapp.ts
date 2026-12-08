@@ -1,6 +1,6 @@
 import { methodOptions } from '@/lib/data/methods';
 import { formatRupiah } from '@/lib/format';
-import { siteConfig, whatsappBaseUrl } from '@/lib/config/site';
+import { siteConfig, twoDeviceAddOn, whatsappBaseUrl } from '@/lib/config/site';
 import type { OrderRequest } from '@/types';
 
 /**
@@ -30,8 +30,9 @@ function getMethodLabel(methodId: number): string {
 }
 
 /** Menyusun pesan order yang siap dikirim ke WhatsApp admin. */
-export function buildOrderMessage({ name, methodId }: OrderRequest): string {
-  const priceLabel = `${formatRupiah(siteConfig.price.amount)} / ${siteConfig.price.period}`;
+export function buildOrderMessage({ name, methodId, twoDevices }: OrderRequest): string {
+  const total = siteConfig.price.amount + (twoDevices ? twoDeviceAddOn : 0);
+  const priceLabel = `${formatRupiah(total)} / ${siteConfig.price.period}`;
   const processNote =
     '\n⏳ *Paham:* akun dibuatkan admin (tanpa Gmail baru), estimasi 6–8 jam atau lebih cepat jika tidak ada antrian. Apakah ada stok ready?';
   const sourceNote = `\n📍 *Sumber:* ${getTrafficSource()}`;
@@ -41,6 +42,7 @@ export function buildOrderMessage({ name, methodId }: OrderRequest): string {
     '',
     `*Nama:* ${name}`,
     `*Method:* ${getMethodLabel(methodId)}`,
+    ...(twoDevices ? [`*Tambahan:* 2 device (+${formatRupiah(twoDeviceAddOn)})`] : []),
     `*Harga:* ${priceLabel}`,
   ].join('\n') + processNote + sourceNote + '\n\nMohon bantuannya ya kak! 😊';
 }
